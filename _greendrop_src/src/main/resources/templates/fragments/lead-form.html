@@ -1,0 +1,93 @@
+<section th:fragment="section(preselect, business, title, text)" xmlns:th="http://www.thymeleaf.org" id="zayavka" class="on-lawn section">
+  <div class="wrap lead-box">
+    <div class="lead-box__text">
+      <h2 class="h2" th:text="${title}">Заголовок</h2>
+      <p class="lead" th:text="${text}">Текст</p>
+      <dl class="contacts">
+        <dt>Телефон</dt><dd><a th:href="${site.phoneHref}" th:text="${site.phone}">+7</a></dd>
+        <dt>Telegram</dt><dd><a th:href="${site.telegramUrl}" th:text="'@' + ${site.telegram}">@</a></dd>
+        <th:block th:if="${site.hasEmail()}"><dt>Почта</dt><dd><a th:href="'mailto:' + ${site.email}" th:text="${site.email}">mail</a></dd></th:block>
+      </dl>
+    </div>
+    <div class="lead-box__card">
+      <noscript><p>Для отправки формы нужен JavaScript. Позвоните нам по указанному номеру.</p></noscript>
+      <form id="lead-form" class="form" novalidate>
+        <fieldset>
+          <legend>Какая услуга нужна?</legend>
+          <div class="chips">
+            <label class="chip" th:each="o, st : ${serviceOptions}">
+              <input type="radio" name="service" th:value="${o}" th:checked="${preselect != null ? o == preselect : st.first}">
+              <span th:text="${o}">Автополив</span>
+            </label>
+          </div>
+          <p class="error" data-error-for="service" hidden></p>
+        </fieldset>
+
+        <div class="field">
+          <label for="lead-area">Площадь участка: <span id="area-label">10 соток</span></label>
+          <input id="lead-area" name="area" type="range" min="1" max="100" step="1" value="10">
+          <p class="error" data-error-for="area" hidden></p>
+        </div>
+
+        <div class="field--half">
+          <div class="field">
+            <label for="lead-name">Имя</label>
+            <input id="lead-name" name="name" type="text" autocomplete="name" maxlength="80" required>
+            <p class="error" data-error-for="name" hidden></p>
+          </div>
+          <div class="field">
+            <label for="lead-phone">Телефон</label>
+            <input id="lead-phone" name="phone" type="tel" autocomplete="tel" maxlength="30" required>
+            <p class="error" data-error-for="phone" hidden></p>
+          </div>
+        </div>
+
+        <fieldset>
+          <legend>Как с вами связаться?</legend>
+          <div class="chips">
+            <label class="chip" th:each="m, st : ${contactMethods}">
+              <input type="radio" name="contactMethod" th:value="${m}" th:checked="${st.first}">
+              <span th:text="${m}">Позвонить</span>
+            </label>
+          </div>
+          <p class="error" data-error-for="contactMethod" hidden></p>
+        </fieldset>
+
+        <div class="field" th:if="${business}">
+          <label for="lead-company">Компания</label>
+          <input id="lead-company" name="company" type="text" autocomplete="organization" maxlength="120">
+          <p class="error" data-error-for="company" hidden></p>
+        </div>
+
+        <div class="field">
+          <label for="lead-comment">Комментарий (необязательно)</label>
+          <textarea id="lead-comment" name="comment" maxlength="1000"></textarea>
+          <p class="error" data-error-for="comment" hidden></p>
+        </div>
+
+        <div class="trap" aria-hidden="true">
+          <label for="lead-website">Не заполняйте это поле</label>
+          <input id="lead-website" name="website" type="text" tabindex="-1" autocomplete="off">
+        </div>
+
+        <div>
+          <label class="consent">
+            <input type="checkbox" name="consent" value="true">
+            <span>Я согласен на обработку персональных данных и передачу заявки в Telegram в соответствии с <a class="link" href="/politika" target="_blank">политикой конфиденциальности</a>.</span>
+          </label>
+          <p class="error" data-error-for="consent" hidden></p>
+        </div>
+
+        <p id="lead-alert" class="form-alert" role="alert" hidden></p>
+        <button class="btn btn--dark" type="submit">Отправить заявку</button>
+      </form>
+
+      <div id="lead-done" class="done" role="status" hidden>
+        <svg th:replace="~{fragments/layout :: drop}"></svg>
+        <h3 tabindex="-1">Заявка отправлена</h3>
+        <p>Мы получили ваши контакты и скоро свяжемся с вами выбранным способом.</p>
+        <button id="lead-again" class="btn btn--line" type="button">Отправить ещё одну</button>
+      </div>
+    </div>
+  </div>
+</section>

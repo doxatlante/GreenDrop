@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Услуги GreenDrop: автополив, газон, благоустройство, ландшафт', 'Шесть направлений работ на участке в Москве и Московской области: автополив, газон, благоустройство, ландшафтный дизайн, освещение, озеленение и уход.')}"></head>
+<body>
+<div class="on-lawn">
+  <header th:replace="~{fragments/layout :: header}"></header>
+  <div class="wrap page-hero">
+    <h1 class="h1 h1--page">Услуги</h1>
+    <p class="lead">Можно заказать одну работу или весь участок под ключ. Что бы вы ни задумали, начнём с выезда и понятной сметы.</p>
+  </div>
+</div>
+<main>
+  <section class="section">
+    <div class="wrap rows">
+      <a class="row" th:each="s : ${services}" th:href="@{/uslugi/{slug}(slug=${s.slug})}">
+        <div class="row__title"><img th:src="@{/img/icons/{i}.svg(i=${s.icon})}" alt="" width="40" height="40"><h2 class="h3" th:text="${s.name}">Услуга</h2></div>
+        <p th:text="${s.summary}">Описание</p>
+      </a>
+    </div>
+  </section>
+  <section th:replace="~{fragments/lead-form :: section(null, false, 'Не знаете, с чего начать?', 'Опишите задачу в заявке. Мы подскажем, какие работы нужны и в каком порядке их лучше делать.')}"></section>
+</main>
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>

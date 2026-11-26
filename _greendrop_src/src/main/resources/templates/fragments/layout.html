@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<head th:fragment="head(title, description)">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title th:text="${title}">GreenDrop</title>
+  <meta name="description" th:content="${description}">
+  <link rel="canonical" th:href="${site.baseUrl + path}">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ru_RU">
+  <meta property="og:site_name" th:content="${site.name}">
+  <meta property="og:title" th:content="${title}">
+  <meta property="og:description" th:content="${description}">
+  <meta property="og:url" th:content="${site.baseUrl + path}">
+  <meta name="theme-color" content="#1E6B46">
+  <link rel="icon" href="/img/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="/fonts/geologica-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/css/site.css">
+  <script src="/js/site.js" defer></script>
+</head>
+<body>
+
+<header th:fragment="header" class="wrap top">
+  <div class="top__row">
+    <a class="logo" href="/" aria-label="GreenDrop, на главную">
+      <svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true">
+        <path fill="#F7D64B" d="M12 1.5C12 1.5 4 10.4 4 15.6a8 8 0 0 0 16 0C20 10.4 12 1.5 12 1.5Z"/>
+        <path fill="none" stroke="#0F3D2A" stroke-width="1.7" stroke-linecap="round" d="M12 20V11.5M12 15.5c1.6-.3 2.9-1.3 3.4-2.9"/>
+      </svg>
+      <span th:text="${site.name}">GreenDrop</span>
+    </a>
+    <nav class="nav" id="nav" aria-label="Разделы сайта">
+      <div class="nav__group">
+        <a href="/uslugi" th:aria-current="${path == '/uslugi'} ? 'page'">Услуги</a>
+        <div class="nav__sub">
+          <a th:each="s : ${services}" th:href="@{/uslugi/{slug}(slug=${s.slug})}" th:text="${s.name}">Автополив</a>
+        </div>
+      </div>
+      <a href="/portfolio" th:aria-current="${path == '/portfolio'} ? 'page'">Работы</a>
+      <a href="/blog" th:aria-current="${path == '/blog'} ? 'page'">Блог</a>
+      <a href="/o-kompanii" th:aria-current="${path == '/o-kompanii'} ? 'page'">О нас</a>
+      <a href="/yuridicheskim-licam" th:aria-current="${path == '/yuridicheskim-licam'} ? 'page'">Юрлицам</a>
+      <a href="/kontakty" th:aria-current="${path == '/kontakty'} ? 'page'">Контакты</a>
+    </nav>
+    <a class="top__phone" th:href="${site.phoneHref}" th:text="${site.phone}">+7</a>
+    <button class="burger" type="button" aria-label="Открыть меню" aria-expanded="false" aria-controls="nav">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+    </button>
+  </div>
+</header>
+
+<footer th:fragment="footer" class="on-lawn foot">
+  <div class="wrap">
+    <div class="foot__cols">
+      <div class="foot__col">
+        <b th:text="${site.name}">GreenDrop</b>
+        <span>Автополив, благоустройство и ландшафтный дизайн под ключ.</span>
+        <span th:text="${site.region}">Москва</span>
+      </div>
+      <div class="foot__col">
+        <b>Услуги</b>
+        <a th:each="s : ${services}" th:href="@{/uslugi/{slug}(slug=${s.slug})}" th:text="${s.name}">Автополив</a>
+      </div>
+      <div class="foot__col">
+        <b>Компания</b>
+        <a href="/o-kompanii">О нас</a>
+        <a href="/portfolio">Работы</a>
+        <a href="/blog">Блог</a>
+        <a href="/yuridicheskim-licam">Юрлицам</a>
+        <a href="/kontakty">Контакты</a>
+      </div>
+      <div class="foot__col">
+        <b>Контакты</b>
+        <a th:href="${site.phoneHref}" th:text="${site.phone}">+7</a>
+        <a th:href="${site.telegramUrl}" th:text="'Telegram: @' + ${site.telegram}">Telegram</a>
+        <a th:if="${site.hasEmail()}" th:href="'mailto:' + ${site.email}" th:text="${site.email}">mail</a>
+      </div>
+    </div>
+    <div class="foot__legal">
+      <span>© 2026 GreenDrop<th:block th:if="${site.hasLegal()}" th:text="', ' + ${site.legalName} + (${site.inn != null and !site.inn.isBlank()} ? ', ИНН ' + ${site.inn} : '')"></th:block></span>
+      <a class="link" href="/politika">Политика конфиденциальности</a>
+    </div>
+  </div>
+</footer>
+
+<svg th:fragment="drop" viewBox="0 0 44 54" width="44" height="54" aria-hidden="true"><path d="M22 1C22 1 2 24 2 34a20 20 0 0 0 40 0C42 24 22 1 22 1Z"/></svg>
+
+<ol th:fragment="steps" class="steps">
+  <li class="step"><div class="step__pipe" aria-hidden="true"><span class="step__drop"><svg th:replace="~{fragments/layout :: drop}"></svg><span>1</span></span><span class="step__line"></span></div><div class="step__body"><h3>Заявка</h3><p>Вы оставляете контакты, мы связываемся удобным для вас способом и отвечаем на вопросы.</p></div></li>
+  <li class="step"><div class="step__pipe" aria-hidden="true"><span class="step__drop"><svg th:replace="~{fragments/layout :: drop}"></svg><span>2</span></span><span class="step__line"></span></div><div class="step__body"><h3>Выезд на участок</h3><p>Снимаем размеры и обсуждаем, каким вы хотите видеть участок.</p></div></li>
+  <li class="step"><div class="step__pipe" aria-hidden="true"><span class="step__drop"><svg th:replace="~{fragments/layout :: drop}"></svg><span>3</span></span><span class="step__line"></span></div><div class="step__body"><h3>Проект и смета</h3><p>Готовим проект, подбираем материалы и закрепляем стоимость в договоре.</p></div></li>
+  <li class="step"><div class="step__pipe" aria-hidden="true"><span class="step__drop"><svg th:replace="~{fragments/layout :: drop}"></svg><span>4</span></span><span class="step__line"></span></div><div class="step__body"><h3>Работы</h3><p>Выполняем всё по проекту в согласованные сроки.</p></div></li>
+  <li class="step"><div class="step__pipe" aria-hidden="true"><span class="step__drop"><svg th:replace="~{fragments/layout :: drop}"></svg><span>5</span></span><span class="step__line"></span></div><div class="step__body"><h3>Сдача</h3><p>Показываем результат, запускаем оборудование и даём гарантию на <span th:text="${site.warranty}">24 месяца</span>.</p></div></li>
+</ol>
+</body>
+</html>

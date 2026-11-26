@@ -1,0 +1,4 @@
+const fs=require('fs');
+const files=['index.html','uslugi.html','avtopoliv.html','gazon.html','blagoustroystvo.html','dizayn.html','osveshenie.html','uhod.html','privacy.html'];
+const css='header .topbar{align-items:center}header nav{display:flex;align-items:center;gap:26px;line-height:1}header nav>a,header .dropdown-toggle{display:inline-flex;align-items:center;height:44px;line-height:1;padding:0;margin:0}header .dropdown{position:relative;display:inline-flex;align-items:center;height:44px}header .dropdown-menu{position:absolute;top:52px;left:0;line-height:1.35;z-index:80}header .phone,header .logo{display:inline-flex;align-items:center;height:44px;line-height:1}';
+for(const f of files){let h=fs.readFileSync(f,'utf8');if(h.indexOf('header-fix2')<0){h=h.replace('</style>','/*header-fix2*/'+css+'</style>');fs.writeFileSync(f,h,'utf8');}console.log(f,h.indexOf('header-fix2')>=0);}

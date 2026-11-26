@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Наши работы | GreenDrop', 'Примеры работ GreenDrop на участках в Москве и Московской области.')}"></head>
+<body>
+<div class="on-lawn">
+  <header th:replace="~{fragments/layout :: header}"></header>
+  <div class="wrap page-hero"><h1 class="h1 h1--page">Наши работы</h1></div>
+</div>
+<main>
+  <section class="section">
+    <div class="wrap">
+      <div class="empty" th:if="${site.projects.isEmpty()}">
+        <h2 class="h3">Фотографии работ скоро появятся здесь</h2>
+        <p class="muted">Хотите посмотреть примеры уже сейчас? Напишите нам или позвоните, и мы расскажем о похожих проектах.</p>
+        <a class="btn btn--dark" href="#zayavka">Оставить заявку</a>
+      </div>
+      <div class="grid" th:unless="${site.projects.isEmpty()}">
+        <figure class="work" th:each="p : ${site.projects}">
+          <div class="compare" th:if="${p.hasComparison()}">
+            <img th:src="${p.afterImage}" th:alt="${p.title} + ', после работ'" loading="lazy">
+            <img class="compare__before" th:src="${p.beforeImage}" th:alt="${p.title} + ', до работ'" loading="lazy">
+            <span class="compare__line"></span>
+            <input class="compare__range" type="range" min="0" max="100" value="50" aria-label="Сравнить фото до и после">
+          </div>
+          <img th:unless="${p.hasComparison()}" th:src="${p.image}" th:alt="${p.title}" loading="lazy">
+          <figcaption>
+            <span class="work__title" th:text="${p.title}"></span>
+            <span class="muted" th:text="${p.location} + ', ' + ${p.area}"></span>
+            <span class="muted" th:text="${p.work}"></span>
+          </figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+  <section th:replace="~{fragments/lead-form :: section(null, false, 'Обсудим ваш участок?', 'Оставьте контакты, и мы свяжемся с вами удобным способом.')}"></section>
+</main>
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>

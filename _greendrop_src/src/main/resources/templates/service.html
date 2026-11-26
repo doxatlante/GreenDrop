@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head(${item.heroTitle} + ' в Москве и области | GreenDrop', ${item.summary} + ' Работаем в Москве и Московской области.')}"></head>
+<body>
+<div class="on-lawn">
+  <header th:replace="~{fragments/layout :: header}"></header>
+  <div class="wrap page-hero">
+    <nav aria-label="Навигационная цепочка"><ol class="crumbs"><li><a href="/">Главная</a></li><li><a href="/uslugi">Услуги</a></li><li aria-current="page" th:text="${item.name}"></li></ol></nav>
+    <h1 class="h1 h1--page" th:text="${item.heroTitle}">Услуга</h1>
+    <p class="lead" th:text="${item.heroText}"></p>
+    <a class="btn btn--sun" href="#zayavka">Рассчитать стоимость</a>
+  </div>
+</div>
+<main>
+  <section class="section">
+    <div class="wrap split">
+      <h2 class="h2 split__side">Что входит в работу</h2>
+      <div class="split__main rows">
+        <div class="row" th:each="p : ${item.includes}"><h3 class="h3" th:text="${p.title}"></h3><p th:text="${p.text}"></p></div>
+      </div>
+    </div>
+  </section>
+  <section class="section section--mist">
+    <div class="wrap split">
+      <h2 class="h2 split__side">Вам подойдёт, если</h2>
+      <ul class="checks split__main lead" ><li th:each="x : ${item.suits}" th:text="${x}"></li></ul>
+    </div>
+  </section>
+  <section class="section">
+    <div class="wrap stack">
+      <h2 class="h2">Как всё проходит</h2>
+      <ol th:replace="~{fragments/layout :: steps}"></ol>
+    </div>
+  </section>
+  <section class="section section--mist">
+    <div class="wrap split">
+      <h2 class="h2 split__side">Частые вопросы</h2>
+      <div class="split__main faq">
+        <details th:each="q : ${item.faq}"><summary th:text="${q.question}"></summary><p th:text="${q.answer}"></p></details>
+      </div>
+    </div>
+  </section>
+  <section th:replace="~{fragments/lead-form :: section(${item.leadOption}, false, 'Узнайте стоимость для вашего участка', 'Выберите площадь и оставьте контакты. Мы свяжемся с вами и договоримся о выезде.')}"></section>
+  <section class="section">
+    <div class="wrap stack">
+      <h2 class="h2">Другие услуги</h2>
+      <div class="rows">
+        <a class="row" th:each="s : ${others}" th:href="@{/uslugi/{slug}(slug=${s.slug})}">
+          <div class="row__title"><img th:src="@{/img/icons/{i}.svg(i=${s.icon})}" alt="" width="40" height="40"><h3 class="h3" th:text="${s.name}"></h3></div>
+          <p th:text="${s.summary}"></p>
+        </a>
+      </div>
+    </div>
+  </section>
+</main>
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>

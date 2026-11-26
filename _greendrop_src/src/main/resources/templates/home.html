@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('GreenDrop: автополив и благоустройство участков в Москве и области', 'Автополив, газон, дренаж, дорожки, освещение и уход за садом под ключ в Москве и Московской области. Гарантия 24 месяца.')}"></head>
+<body>
+<div class="on-lawn">
+  <header th:replace="~{fragments/layout :: header}"></header>
+  <div class="wrap hero">
+    <div class="hero__text">
+      <h1 class="h1">Участок, который поливает себя сам</h1>
+      <p class="lead">Проектируем и обустраиваем участки под ключ: автополив, газон, дренаж, дорожки, освещение и уход за садом. Работаем в Москве и Московской области.</p>
+      <a class="btn btn--sun" href="#zayavka">Рассчитать стоимость</a>
+    </div>
+    <figure class="hero__art">
+      <svg th:replace="~{fragments/plan :: plan}"></svg>
+      <figcaption>Пример схемы автополива на плане участка</figcaption>
+    </figure>
+  </div>
+</div>
+<main>
+  <section class="section">
+    <div class="wrap split">
+      <h2 class="h2 split__side">Что делаем на участке</h2>
+      <div class="split__main rows">
+        <a class="row" th:each="s : ${services}" th:href="@{/uslugi/{slug}(slug=${s.slug})}">
+          <div class="row__title"><img th:src="@{/img/icons/{i}.svg(i=${s.icon})}" alt="" width="40" height="40"><h3 class="h3" th:text="${s.name}">Услуга</h3></div>
+          <p th:text="${s.summary}">Описание</p>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--mist">
+    <div class="wrap stack">
+      <h2 class="h2">Готовые наборы работ</h2>
+      <div class="grid">
+        <article class="card card--flag">
+          <h3 class="h3">Участок под ключ</h3>
+          <p class="muted card__grow">Полный цикл от проекта до сдачи, когда за весь участок отвечает один подрядчик.</p>
+          <ul class="checks"><li>Ландшафтный проект</li><li>Инженерия и благоустройство</li><li>Газон и посадки</li><li>Автополив и освещение</li></ul>
+          <a class="btn btn--dark" href="#zayavka" data-pick="Комплекс работ">Рассчитать набор</a>
+        </article>
+        <article class="card">
+          <h3 class="h3">Автополив и газон</h3>
+          <p class="muted card__grow">Сначала закладываем систему полива, затем укладываем газон, чтобы не вскрывать его позже.</p>
+          <ul class="checks"><li>Схема и монтаж автополива</li><li>Подготовка основания</li><li>Рулонный или посевной газон</li><li>Настройка расписания</li></ul>
+          <a class="btn btn--dark" href="#zayavka" data-pick="Комплекс работ">Рассчитать набор</a>
+        </article>
+        <article class="card">
+          <h3 class="h3">Благоустройство</h3>
+          <p class="muted card__grow">Отводим воду, выравниваем рельеф и делаем твёрдые покрытия, с которых обычно начинается участок.</p>
+          <ul class="checks"><li>Дренаж и ливнёвка</li><li>Планировка рельефа</li><li>Дорожки и площадки</li><li>Смета до начала работ</li></ul>
+          <a class="btn btn--dark" href="#zayavka" data-pick="Благоустройство">Рассчитать набор</a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap stack">
+      <h2 class="h2">Как всё проходит</h2>
+      <ol th:replace="~{fragments/layout :: steps}"></ol>
+    </div>
+  </section>
+
+  <section class="section section--mist" th:if="${!site.projects.isEmpty()}">
+    <div class="wrap stack">
+      <h2 class="h2">Наши работы</h2>
+      <div class="grid">
+        <figure class="work" th:each="p, st : ${site.projects}" th:if="${st.index < 3}">
+          <img th:src="${p.image}" th:alt="${p.title}" loading="lazy">
+          <figcaption><span class="work__title" th:text="${p.title}"></span><span class="muted" th:text="${p.location} + ', ' + ${p.area}"></span></figcaption>
+        </figure>
+      </div>
+      <div><a class="btn btn--line" href="/portfolio">Все работы</a></div>
+    </div>
+  </section>
+
+  <section class="section" th:classappend="${site.projects.isEmpty()} ? 'section--mist'">
+    <div class="wrap split">
+      <h2 class="h2 split__side">Почему с нами спокойно</h2>
+      <div class="split__main rows">
+        <div class="row"><h3 class="h3">Гарантия <span th:text="${site.warranty}">24 месяца</span></h3><p>Даём гарантию на выполненные работы.</p></div>
+        <div class="row"><h3 class="h3">Смета до начала работ</h3><p>Сначала согласуем проект и стоимость и только потом приступаем.</p></div>
+        <div class="row"><h3 class="h3">Один подрядчик</h3><p>Полив, газон, дренаж, дорожки и свет согласуются между собой, поэтому их не приходится переделывать.</p></div>
+        <div class="row"><h3 class="h3">Москва и область</h3><p>Работаем с участками в Москве и Подмосковье.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--mist" th:if="${!site.reviews.isEmpty()}">
+    <div class="wrap stack">
+      <h2 class="h2">Отзывы клиентов</h2>
+      <div class="grid">
+        <figure class="card review" th:each="r : ${site.reviews}">
+          <blockquote class="review"><p th:text="${r.text}"></p></blockquote>
+          <figcaption th:text="${r.author} + ', ' + ${r.location}"></figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap split">
+      <h2 class="h2 split__side">Частые вопросы</h2>
+      <div class="split__main faq">
+        <details><summary>С чего начать?</summary><p>Оставьте заявку или позвоните. Мы уточним задачу и договоримся о выезде на участок.</p></details>
+        <details><summary>Как формируется стоимость?</summary><p>Она зависит от площади, состояния участка и объёма работ. После выезда готовим смету, в которой видно, из чего складывается цена.</p></details>
+        <details><summary>Сколько времени займут работы?</summary><p>Сроки зависят от задачи и согласуются до начала работ. Точно назвать их можно после выезда на участок.</p></details>
+        <details><summary>Какая гарантия?</summary><p>Гарантия на работы составляет <span th:text="${site.warranty}">24 месяца</span>.</p></details>
+        <details><summary>Где вы работаете?</summary><p>В Москве и Московской области.</p></details>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--mist">
+    <div class="wrap band">
+      <div><h2 class="h2">Юридическим лицам</h2><p class="lead">Управляющим компаниям, застройщикам и коммерческим объектам: работа по договору, расчёт по техническому заданию и закрывающие документы.</p></div>
+      <a class="btn btn--dark" href="/yuridicheskim-licam">Условия для юрлиц</a>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap stack">
+      <h2 class="h2">Полезное об участке</h2>
+      <div class="grid">
+        <a class="card" th:each="a : ${articles}" th:href="@{/blog/{slug}(slug=${a.slug})}">
+          <h3 class="h3" th:text="${a.title}"></h3><p class="muted" th:text="${a.summary}"></p>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section th:replace="~{fragments/lead-form :: section(null, false, 'Узнайте стоимость для вашего участка', 'Выберите услугу и площадь, оставьте контакты. Мы свяжемся с вами и договоримся о выезде.')}"></section>
+</main>
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+<script type="application/ld+json" th:utext="${jsonLd}"></script>
+</body>
+</html>

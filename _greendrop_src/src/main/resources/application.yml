@@ -1,0 +1,73 @@
+# Здесь меняются контакты и контент сайта. Секреты (токен бота) сюда не писать: только через переменные окружения.
+server:
+  port: ${PORT:8080}
+  forward-headers-strategy: ${FORWARD_HEADERS:none}   # за Caddy/nginx: native
+  compression:
+    enabled: true
+  servlet:
+    encoding:
+      charset: UTF-8
+      force: true
+
+spring:
+  datasource:
+    url: jdbc:h2:file:${LEADS_DB_PATH:./data/leads};AUTO_SERVER=FALSE
+    username: sa
+    password: ""
+  jpa:
+    hibernate:
+      ddl-auto: update
+    open-in-view: false
+  h2:
+    console:
+      enabled: false
+  web:
+    resources:
+      cache:
+        cachecontrol:
+          max-age: 7d
+
+telegram:
+  bot-token: ${TELEGRAM_BOT_TOKEN:}
+  chat-id: ${TELEGRAM_CHAT_ID:}
+  api-url: ${TELEGRAM_API_URL:https://api.telegram.org}
+  # HTTP-прокси с поддержкой CONNECT, если сервер не может достучаться до Telegram напрямую
+  proxy-host: ${TELEGRAM_PROXY_HOST:}
+  proxy-port: ${TELEGRAM_PROXY_PORT:0}
+  proxy-user: ${TELEGRAM_PROXY_USER:}
+  proxy-password: ${TELEGRAM_PROXY_PASSWORD:}
+
+leads:
+  dispatch-interval: PT10S    # как часто отправлять новые заявки в бота
+  retention-days: 180         # через сколько дней удалять доставленные заявки с сервера
+  per-ip-limit: 5             # заявок с одного адреса за окно
+  global-limit: 200           # заявок со всего сайта за окно
+  limit-window: PT10M
+
+site:
+  name: GreenDrop
+  base-url: ${SITE_BASE_URL:http://localhost:8080}
+  region: Москва и Московская область
+  warranty: 24 месяца
+  phone: "+7 936 265-82-95"
+  telegram: greeendrop
+  email: ""          # появится на сайте, как только заполните
+  legal-name: ""     # например: ИП Иванов И. И.
+  inn: ""
+  # Разделы ниже появляются на сайте, только когда в них есть записи. Фото кладите в static/img/works/.
+  projects: []
+  #  - title: Автополив и газон
+  #    location: Одинцово
+  #    area: 18 соток
+  #    work: Автополив на 6 зон, рулонный газон
+  #    image: /img/works/odincovo.jpg
+  #    before-image: /img/works/odincovo-do.jpg   # необязательно: вместе с after-image включает ползунок «до/после»
+  #    after-image: /img/works/odincovo-posle.jpg
+  reviews: []
+  #  - author: Имя Ф.
+  #    location: Город
+  #    text: Настоящий отзыв клиента
+  team: []
+  #  - name: Имя Фамилия
+  #    role: Должность
+  #    photo: /img/team/name.jpg

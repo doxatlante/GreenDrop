@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Контакты GreenDrop', 'Телефон и Telegram GreenDrop. Работаем в Москве и Московской области.')}"></head>
+<body>
+<div class="on-lawn">
+  <header th:replace="~{fragments/layout :: header}"></header>
+  <div class="wrap page-hero"><h1 class="h1 h1--page">Контакты</h1><p class="lead">Работаем в Москве и Московской области.</p></div>
+</div>
+<main>
+  <section th:replace="~{fragments/lead-form :: section(null, false, 'Свяжитесь с нами', 'Позвоните, напишите или оставьте заявку, и мы свяжемся с вами сами.')}"></section>
+  <section class="section" th:if="${site.hasLegal()}">
+    <div class="wrap stack">
+      <h2 class="h2">Реквизиты</h2>
+      <p class="lead"><span th:text="${site.legalName}"></span><span th:if="${site.inn != null and !site.inn.isBlank()}" th:text="', ИНН ' + ${site.inn}"></span></p>
+    </div>
+  </section>
+</main>
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>

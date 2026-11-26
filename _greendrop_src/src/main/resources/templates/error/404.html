@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Страница не найдена | GreenDrop', 'Такой страницы нет на сайте GreenDrop.')}"></head>
+<body>
+<div class="on-lawn">
+  <header th:replace="~{fragments/layout :: header}"></header>
+  <div class="wrap page-hero">
+    <h1 class="h1 h1--page">Такой страницы нет</h1>
+    <p class="lead">Возможно, адрес изменился или в нём опечатка.</p>
+    <a class="btn btn--sun" href="/">На главную</a>
+  </div>
+</div>
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>

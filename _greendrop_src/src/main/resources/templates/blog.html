@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Блог об участке и саде | GreenDrop', 'Статьи об автополиве, газоне и дренаже: как подготовить систему к зиме, что выбрать и на что обратить внимание.')}"></head>
+<body>
+<div class="on-lawn">
+  <header th:replace="~{fragments/layout :: header}"></header>
+  <div class="wrap page-hero"><h1 class="h1 h1--page">Блог</h1><p class="lead">Коротко и по делу о том, как устроен ухоженный участок.</p></div>
+</div>
+<main>
+  <section class="section">
+    <div class="wrap grid">
+      <a class="card" th:each="a : ${articles}" th:href="@{/blog/{slug}(slug=${a.slug})}">
+        <h2 class="h3" th:text="${a.title}"></h2><p class="muted" th:text="${a.summary}"></p>
+      </a>
+    </div>
+  </section>
+</main>
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>

@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Благоустройство для юридических лиц | GreenDrop', 'Благоустройство, автополив и озеленение объектов в Москве и области для управляющих компаний, застройщиков и бизнеса: договор, расчёт по техническому заданию, закрывающие документы.')}"></head>
+<body>
+<div class="on-lawn">
+  <header th:replace="~{fragments/layout :: header}"></header>
+  <div class="wrap page-hero">
+    <h1 class="h1 h1--page">Благоустройство объектов по договору</h1>
+    <p class="lead">Для управляющих компаний, застройщиков и коммерческих объектов в Москве и Московской области.</p>
+    <a class="btn btn--sun" href="#zayavka">Запросить расчёт</a>
+  </div>
+</div>
+<main>
+  <section class="section">
+    <div class="wrap split">
+      <h2 class="h2 split__side">Как строим работу</h2>
+      <div class="split__main rows">
+        <div class="row"><h3 class="h3">Расчёт по заданию</h3><p>Отправьте техническое задание или опишите объект. Мы подготовим смету по нужному объёму работ.</p></div>
+        <div class="row"><h3 class="h3">Договор</h3><p>Состав работ, сроки и стоимость закрепляем в договоре.</p></div>
+        <div class="row"><h3 class="h3">Безналичный расчёт</h3><p>Работаем по безналичному расчёту и предоставляем закрывающие документы.</p></div>
+        <div class="row"><h3 class="h3">Гарантия</h3><p>Гарантия на работы составляет <span th:text="${site.warranty}">24 месяца</span>.</p></div>
+      </div>
+    </div>
+  </section>
+  <section th:replace="~{fragments/lead-form :: section('Комплекс работ', true, 'Запросите расчёт для объекта', 'Укажите компанию и опишите задачу в комментарии. Мы свяжемся с вами и уточним детали.')}"></section>
+</main>
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>

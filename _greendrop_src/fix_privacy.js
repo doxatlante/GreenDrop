@@ -1,0 +1,15 @@
+const fs=require('fs');
+const BASE='C:/Users/noah/Desktop/GreeenDrop/';
+const idx=fs.readFileSync(BASE+'index.html','utf8');
+const st=idx.slice(idx.indexOf('<style>')+7, idx.indexOf('</style>'));
+let hdr=idx.slice(idx.indexOf('<header>'), idx.indexOf('</header>')+9);
+hdr=hdr.split("href='#top'").join("href='index.html'").split("href='#").join("href='index.html#");
+const ftr=idx.slice(idx.indexOf('<footer>'), idx.indexOf('</footer>')+9);
+const body='<main><section><div class="wrap" style="max-width:860px"><p class="eyebrow">GreenDrop</p><h1 style="font-size:52px">Политика конфиденциальности</h1><p>Настоящая политика описывает, как GreenDrop обрабатывает данные, которые вы указываете при обращении через сайт.</p><h2>Какие данные мы получаем</h2><p>Имя, номер телефона, выбранную услугу и площадь участка — только в объёме, который вы сами вводите в форму заявки.</p><h2>Как мы их используем</h2><p>Данные используются только для связи с вами, расчёта стоимости и организации выезда на участок. Мы не продаём и не передаём их третьим лицам в маркетинговых целях.</p><h2>Отправка через Telegram</h2><p>При нажатии кнопки заявки открывается чат Telegram с заранее заполненным текстом. Сообщение отправляется только после вашего подтверждения в Telegram.</p><h2>Ваши права</h2><p>Вы можете запросить уточнение или удаление своих данных, обратившись по телефону <a href="tel:+79362658295">+7 936 265-82-95</a> или в Telegram <a href="https://t.me/greeendrop">@greeendrop</a>.</p></div></section></main>';
+const html='<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Политика конфиденциальности — GreenDrop</title><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet"><style>'+st+'</style></head><body>'+hdr+body+ftr+'<a class="sticky-cta" href="index.html#zayavka">Рассчитать стоимость — бесплатно</a><script>(function(){var b=document.getElementById("burger"),n=document.getElementById("nav");if(b)b.addEventListener("click",function(){n.classList.toggle("open")});var y=document.getElementById("year");if(y)y.textContent=new Date().getFullYear()})();</script></body></html>';
+fs.writeFileSync(BASE+'privacy.html', html, 'utf8');
+console.log('privacy.html', html.length, 'style', st.length, 'dropdown', html.indexOf('dropdown-menu')>=0, 'fonts', html.indexOf('Cormorant')>=0);
+const files=['index.html','uslugi.html','avtopoliv.html','gazon.html','blagoustroystvo.html','dizayn.html','osveshenie.html','uhod.html','privacy.html'];
+for(const f of files){const h=fs.readFileSync(BASE+f,'utf8');const a=h.indexOf('<style>');const b=h.indexOf('</style>');console.log(f, h.length, 'style='+(b-a), 'fonts='+h.includes('Cormorant+Garamond'));}
+const need=['uslugi','raboty','zayavka','etapy','faq','kontakty','otzyvy','about'];
+for(const id of need){console.log('index has #'+id, idx.indexOf('id="'+id+'"')>=0 || idx.indexOf("id='"+id+"'")>=0);}
